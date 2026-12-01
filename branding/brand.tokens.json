@@ -1,0 +1,358 @@
+{
+  "version": "2.0.0",
+  "identity": {
+    "name": "Malik Stewart",
+    "direction": "Quiet Confidence",
+    "motto": "Find joy in the work.",
+    "principle": "Do the work. Trust God with the outcome."
+  },
+  "colors": {
+    "onyx": "#191919",
+    "graphite": "#626262",
+    "sand": "#D6CEC0",
+    "linen": "#F5F2EC"
+  },
+  "themes": {
+    "light": {
+      "background": "#F5F2EC",
+      "foreground": "#191919",
+      "secondary": "#626262",
+      "decorative": "#626262",
+      "accent": "#626262",
+      "surface": "#626262",
+      "onSurface": "#F5F2EC"
+    },
+    "dark": {
+      "background": "#191919",
+      "foreground": "#F5F2EC",
+      "secondary": "#D6CEC0",
+      "decorative": "#D6CEC0",
+      "accent": "#D6CEC0",
+      "surface": "#626262",
+      "onSurface": "#F5F2EC"
+    }
+  },
+  "approvedTextPairs": [
+    [
+      "linen",
+      "onyx"
+    ],
+    [
+      "onyx",
+      "linen"
+    ],
+    [
+      "sand",
+      "onyx"
+    ],
+    [
+      "onyx",
+      "sand"
+    ],
+    [
+      "linen",
+      "graphite"
+    ],
+    [
+      "graphite",
+      "linen"
+    ]
+  ],
+  "typography": {
+    "display": {
+      "family": "Playfair Display",
+      "weights": [
+        500,
+        600
+      ],
+      "italic": true
+    },
+    "functional": {
+      "family": "Manrope",
+      "weights": [
+        500,
+        600,
+        700
+      ]
+    },
+    "technical": {
+      "family": "IBM Plex Mono",
+      "weights": [
+        400,
+        500
+      ]
+    },
+    "scale": {
+      "hero": 96,
+      "hook": 100,
+      "sectionTitle": 80,
+      "caption": 60,
+      "supporting": 40,
+      "lowerThirdName": 44,
+      "lowerThirdDescription": 32,
+      "metadata": 28
+    }
+  },
+  "canvas": {
+    "referenceWidth": 1080,
+    "referenceHeight": 1920,
+    "defaultFps": 30,
+    "formats": {
+      "vertical": [
+        1080,
+        1920
+      ],
+      "landscape": [
+        1920,
+        1080
+      ],
+      "square": [
+        1080,
+        1080
+      ]
+    },
+    "verticalSafeMargins": {
+      "top": 240,
+      "right": 170,
+      "bottom": 350,
+      "left": 90
+    },
+    "landscapeSafeMargins": {
+      "top": 80,
+      "right": 140,
+      "bottom": 110,
+      "left": 140
+    },
+    "squareSafeMargins": {
+      "top": 110,
+      "right": 110,
+      "bottom": 170,
+      "left": 90
+    }
+  },
+  "captions": {
+    "mode": "word",
+    "font": "Manrope",
+    "weight": 700,
+    "assSize": 96,
+    "maxWords": 3,
+    "maxWidth": 880,
+    "y": 1435,
+    "uppercase": true,
+    "color": "#F5F2EC",
+    "outlineColor": "#191919",
+    "outline": 7,
+    "highlight": {
+      "fill": "#D6CEC0",
+      "text": "#191919",
+      "radius": 14,
+      "padX": 12,
+      "padY": 2,
+      "popMs": 0
+    },
+    "phrase": {
+      "fontSize": 60,
+      "weight": 600,
+      "maxLines": 2,
+      "targetWordsPerPhrase": [
+        4,
+        8
+      ],
+      "lineHeight": 1.15,
+      "letterSpacingEm": -0.02,
+      "animationDurationMs": 200,
+      "shadow": {
+        "color": "#191919",
+        "opacity": 0.7,
+        "blurPx": 10,
+        "offsetYPx": 2
+      }
+    }
+  },
+  "motion": {
+    "fadeMs": 220,
+    "revealMs": 300,
+    "chapterTransitionMs": 300,
+    "pushInStartScale": 1,
+    "pushInEndScale": 1.04,
+    "easing": "easeOutCubic"
+  },
+  "grading": {
+    "style": "neutralEditorial",
+    "preserveSkinTones": true,
+    "preserveShadowDetail": true,
+    "contrast": "moderate",
+    "saturation": "natural",
+    "filmGrain": "optionalSubtle",
+    "ffmpeg": {
+      "grade": "eq=contrast=1.04:saturation=1.0:gamma=1.0,colorbalance=bs=0.01:bh=0.01",
+      "grain": "noise=alls=2:allf=t"
+    }
+  },
+  "components": [
+    "OpeningTitle",
+    "SpokenCaption",
+    "LowerThird",
+    "ProductCallout",
+    "ChapterCard",
+    "StatCard",
+    "TechnicalOverlay",
+    "EndCard",
+    "Thumbnail"
+  ],
+  "contentModes": [
+    "Reflections",
+    "Build Log",
+    "Tools I Live By",
+    "Life in Motion",
+    "Made by Malik"
+  ],
+  "cards": {
+    "fonts": {
+      "heavy": [
+        "functional",
+        700
+      ],
+      "bold": [
+        "functional",
+        600
+      ],
+      "head": [
+        "functional",
+        700
+      ]
+    },
+    "motion": {
+      "punch": 0,
+      "push": 0,
+      "shake": 0,
+      "headline_bounce": false
+    },
+    "transitionMs": 250
+  },
+  "defaultPalette": "neutral",
+  "palettes": {
+    "neutral": {
+      "label": "A: Onyx / Graphite / Sand / Linen",
+      "colors": {
+        "onyx": "#191919",
+        "graphite": "#626262",
+        "sand": "#D6CEC0",
+        "linen": "#F5F2EC"
+      },
+      "captions": {
+        "color": "linen",
+        "outline": "onyx",
+        "pillFill": "sand",
+        "pillText": "onyx"
+      },
+      "cards": {
+        "dark": {
+          "bg": "onyx",
+          "spot": [
+            "onyx",
+            "linen",
+            0.07
+          ],
+          "fg": "linen",
+          "ink": "onyx",
+          "accent": "sand",
+          "muted": [
+            "linen",
+            "onyx",
+            0.45
+          ],
+          "bad": "graphite",
+          "good": "sand"
+        },
+        "light": {
+          "bg": [
+            "linen",
+            "sand",
+            0.35
+          ],
+          "spot": "linen",
+          "fg": "onyx",
+          "ink": "onyx",
+          "accent": "graphite",
+          "muted": "graphite",
+          "bad": [
+            "graphite",
+            "linen",
+            0.35
+          ],
+          "good": "graphite"
+        }
+      }
+    },
+    "warm": {
+      "label": "B: Espresso / Honey / Oat / Cream",
+      "colors": {
+        "espresso": "#392F28",
+        "honey": "#B68A45",
+        "oat": "#E8D7B8",
+        "cream": "#FAF5EB"
+      },
+      "captions": {
+        "color": "cream",
+        "outline": "espresso",
+        "pillFill": "honey",
+        "pillText": "espresso"
+      },
+      "cards": {
+        "dark": {
+          "bg": "espresso",
+          "spot": [
+            "espresso",
+            "cream",
+            0.07
+          ],
+          "fg": "cream",
+          "ink": "espresso",
+          "accent": "honey",
+          "muted": [
+            "cream",
+            "espresso",
+            0.45
+          ],
+          "bad": [
+            "honey",
+            "espresso",
+            0.45
+          ],
+          "good": "honey"
+        },
+        "light": {
+          "bg": [
+            "cream",
+            "oat",
+            0.45
+          ],
+          "spot": "cream",
+          "fg": "espresso",
+          "ink": "espresso",
+          "accent": [
+            "honey",
+            "espresso",
+            0.35
+          ],
+          "muted": [
+            "espresso",
+            "cream",
+            0.35
+          ],
+          "bad": [
+            "honey",
+            "cream",
+            0.4
+          ],
+          "good": [
+            "honey",
+            "espresso",
+            0.35
+          ]
+        }
+      }
+    }
+  }
+}
