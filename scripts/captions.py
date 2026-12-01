@@ -27,7 +27,10 @@ def placed_words(edit: dict, transcript: dict) -> list[dict]:
             continue
         for w in transcript[seg["clip"]]["words"]:
             mid = (w["s"] + w["e"]) / 2
-            if seg["in"] <= mid <= seg["out"]:
+            # Whisper often stretches a clip's first word back to 0:00, so its midpoint can fall before a tight
+            # cut although it is spoken inside it: also keep a word that starts before the cut but ends well inside
+            stretched_in = w["s"] < seg["in"] and w["e"] - seg["in"] >= 0.15 and w["e"] <= seg["out"]
+            if seg["in"] <= mid <= seg["out"] or stretched_in:
                 words.append({"w": w["w"], "s": seg["t0"] + max(0.0, w["s"] - seg["in"]),
                               "e": seg["t0"] + min(seg["out"], w["e"]) - seg["in"]})
     return words
@@ -45,7 +48,8 @@ def apply_fixes(words: list[dict], fixes: dict) -> None:
                 i += 1
                 continue
             s, e = words[i]["s"], words[i + len(bad) - 1]["e"]
-            trail = re.sub(r"^[\w']+", "", words[i + len(bad) - 1]["w"])
+            # keep only the last old word's trailing punctuation (".org." -> ".", "-9." -> ".")
+            trail = re.search(r"[^\w']*$", words[i + len(bad) - 1]["w"]).group()
             step = (e - s) / len(good)
             new = [{"w": g, "s": s + k * step, "e": s + (k + 1) * step} for k, g in enumerate(good)]
             new[-1]["w"] += trail

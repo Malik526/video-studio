@@ -270,6 +270,40 @@ def test_word_captions_highlight_the_spoken_word_on_a_sand_pill(tmp_path):
     assert "&H00458AB6" in text and "&H00282F39" in text  # Honey pill, Espresso word and outline
 
 
+def test_caption_font_switch_changes_font_at_the_reveal(tmp_path):
+    """caption_fonts: the old font until the switch, the brand font from the switch on, never mid-caption."""
+    import brand_captions as bc
+    from common import apply_brand
+    preset = json.loads((STUDIO / "presets" / "brand-talking-head.json").read_text())
+    apply_brand(preset)
+    words = _words("this is the default font now we got the new font right here")
+    switch = words[6]["s"] - 0.05  # just before "now"
+    edit = {"caption_fonts": [{"at": 0, "role": "functional"}, {"at": switch, "role": "headline"}]}
+    out = tmp_path / "s.ass"
+    bc.write(edit, preset, words, out)
+    text = out.read_text()
+    assert "Style: WordFunctional,Manrope Bold," in text and "Style: Word,Manila Sans Bold," in text
+    for ln in text.splitlines():
+        if ln.startswith("Dialogue: 0,"):
+            h, m_, sec = ln.split(",")[1].split(":")
+            start = int(h) * 3600 + int(m_) * 60 + float(sec)
+            style = ln.split(",")[3]
+            assert style == ("Word" if start >= switch else "WordFunctional"), ln
+            if style == "Word":
+                assert "DEFAULT" not in ln and "FONT NOW" not in ln  # a caption never spans the switch
+
+
+def test_stretched_first_word_and_fix_punctuation():
+    from captions import apply_fixes, placed_words
+    edit = {"segments": [{"clip": "c", "in": 0.43, "out": 3.0}]}
+    transcript = {"c": {"words": [{"w": "Hey,", "s": 0.0, "e": 0.66}, {"w": "my", "s": 0.76, "e": 0.82},
+                                  {"w": "5", "s": 1.0, "e": 1.2}, {"w": "-9.", "s": 1.2, "e": 1.5}]}}
+    words = placed_words(edit, transcript)
+    assert words[0]["w"] == "Hey," and words[0]["s"] == 0.0  # Whisper stretched it to 0:00; still captioned
+    apply_fixes(words, {"5 9": "5-to-9"})
+    assert [w["w"] for w in words] == ["Hey,", "my", "5-to-9."]
+
+
 def test_old_styles_keep_their_original_card_colors():
     """The palette lock only applies to brand presets; the original talking-head look is unchanged."""
     import importlib

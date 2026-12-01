@@ -81,6 +81,9 @@ It is separate from PickleBatch: dedicated PickleBatch ads keep using `cinematic
   "a": "work/<A>/final.mp4", "b": "work/<B>/final.mp4", "from": 4.6, "labels": [...]}` shrinks the speaker into a
   strip at the top while the two videos rise up next to each other and play in sync (muted), then grows back. Pair it
   with `"caption_y": [{"start", "end", "y": 575}]` so captions sit in the speaker strip meanwhile.
+- **Caption font over time** (e.g. a font reveal): `"caption_fonts": [{"at": 0, "role": "functional"},
+  {"at": 38.55, "role": "headline"}]` shows Manrope Bold until 38.55 s, then Manila Sans Bold; a caption never spans
+  the switch.
 - **Real B-roll first:** when a clip is already screen or product footage (e.g. a phone filming the monitor), let it
   play under the captions instead of covering it with an animated card.
 - **Palette switch** (A/B testing): `"palette": "neutral"` (A: Onyx / Graphite / Sand / Linen, the default) or

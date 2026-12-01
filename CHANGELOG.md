@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01 — Caption font switch and caption fixes
+
+- Brand word captions: `caption_fonts` changes the caption font at a set time (per-font measuring, styles and pill
+  metrics; captions split at the switch).
+- `captions.placed_words` keeps a clip's first word when Whisper stretched it back to 0:00 before a tight cut
+  (it used to drop "Hey", "Let", "First", ...).
+- `captions.apply_fixes` keeps only the replaced word's trailing punctuation ("5 -9." → "5-to-9.", not "5-to-9-9.").
+- Tests for all three. Edited `12-01-26-install-font-in-Claude` v1.
+
 ## 2026-12-01 — Brand font: Manila Sans Bold (v2.1)
 
 - Added Manila Sans Bold (Malik's font, OFL) as role `headline`, renamed to its own family so libass can't fall back
