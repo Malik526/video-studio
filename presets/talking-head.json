@@ -1,0 +1,41 @@
+{
+  "name": "talking-head",
+  "canvas": {"width": 1080, "height": 1920, "fps": 30},
+  "color": {
+    "hdr_to_sdr": "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p",
+    "match_brightness": true
+  },
+  "cuts": {"audio_fade": 0.02, "punch_in": 1.12, "face_y_bias": 0.35},
+  "captions": {
+    "font": "Arial Black",
+    "font_file": "/mnt/c/Windows/Fonts/ariblk.ttf",
+    "fonts_dir": "/mnt/c/Windows/Fonts",
+    "size": 96,
+    "max_words": 3,
+    "max_width": 880,
+    "y": 1435,
+    "color": "&H00FFFFFF",
+    "active_color": "&H0000D2FF",
+    "outline": 7,
+    "shadow": 0
+  },
+  "broll": {
+    "font_heavy": "/mnt/c/Windows/Fonts/ariblk.ttf",
+    "font_bold": "/mnt/c/Windows/Fonts/segoeuib.ttf",
+    "font_head": "/mnt/c/Windows/Fonts/impact.ttf",
+    "bg": [14, 15, 20],
+    "spot": [28, 30, 40],
+    "fg": [245, 245, 240],
+    "ink": [0, 0, 0],
+    "accent": [255, 196, 54],
+    "muted": [120, 124, 138],
+    "bad": [235, 87, 87],
+    "good": [46, 204, 113],
+    "transition": 0.25,
+    "motion": {"punch": 0, "push": 0, "shake": 0, "headline_bounce": false}
+  },
+  "audio": {"voice_filters": "afftdn=nr=6:nf=-45,highpass=f=90,equalizer=f=300:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=3", "master": "loudnorm=I=-14:TP=-1.0:LRA=20"},
+  "music": {"default_level": 5, "pause_lift_db": 4, "fade_in": 1.0, "fade_out": 2.0, "loop_crossfade": 1.0},
+  "sfx": {"in": "whoosh", "out": null, "under_voice_db": 8},
+  "export": {"vcodec": "h264_nvenc", "vopts": ["-preset", "p6", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-profile:v", "high"], "acodec_opts": ["-c:a", "aac", "-b:a", "192k"]}
+}

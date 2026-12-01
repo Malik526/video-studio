@@ -1,0 +1,31 @@
+{
+  "name": "cinematic-landscape",
+  "canvas": {"width": 1920, "height": 1080, "fps": 30},
+  "color": {
+    "hdr_to_sdr": "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p",
+    "match_brightness": false,
+    "grade": "eq=contrast=1.07:saturation=0.88:gamma=0.98,colorbalance=rs=-0.03:bs=0.04:rm=0.02:bm=-0.01:rh=0.04:gh=0.01:bh=-0.04,vignette=angle=PI/6",
+    "finish": "noise=alls=4:allf=t"
+  },
+  "cuts": {"audio_fade": 0.03, "face_y_bias": 0.35, "slow_zoom": {"from": 1.0, "to": 1.08}},
+  "captions": {
+    "font": "Arial Black",
+    "font_file": "/mnt/c/Windows/Fonts/ariblk.ttf",
+    "fonts_dir": "/mnt/c/Windows/Fonts",
+    "size": 60,
+    "max_words": 5,
+    "max_width": 1300,
+    "y": 955,
+    "color": "&H00FFFFFF",
+    "active_color": "&H0000D2FF",
+    "outline": 5,
+    "shadow": 0,
+    "title_size": 92,
+    "subtitle_size": 40
+  },
+  "audio": {"voice_filters": "afftdn=nr=6:nf=-45,highpass=f=90,equalizer=f=300:t=q:w=1:g=-2.5,equalizer=f=3500:t=q:w=1.2:g=3", "master": "loudnorm=I=-14:TP=-1.0:LRA=20"},
+  "music": {"default_level": 4, "pause_lift_db": 4, "fade_in": 1.5, "fade_out": 3.0, "loop_crossfade": 1.5},
+  "sfx": {"in": null, "out": null, "under_voice_db": 8},
+  "export": {"vcodec": "h264_nvenc", "vopts": ["-preset", "p6", "-rc", "vbr", "-cq", "20", "-b:v", "0", "-profile:v", "high"],
+             "acodec_opts": ["-c:a", "aac", "-b:a", "192k"], "fade_in": 0.5, "fade_out": 1.5}
+}

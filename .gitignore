@@ -1,0 +1,14 @@
+work/
+*.mp4
+*.mov
+*.MOV
+__pycache__/
+library/
+*.wav
+*.mp3
+.pytest_cache/
+# brand fonts are rebuilt by branding/fetch_fonts.py (licences are kept in git)
+branding/fonts/*.ttf
+branding/fonts/source/
+# previews contain personal footage frames
+branding/previews/
