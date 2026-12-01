@@ -67,8 +67,9 @@ size, motion and safe-zone value), `fonts/` (built by `python3 branding/fetch_fo
 It is separate from PickleBatch: dedicated PickleBatch ads keep using `cinematic-landscape` / `talking-head`.
 
 "Edit this with my personal brand" means: use a `brand-*` preset that matches the output format, then
-- captions come out automatically as bold word captions (Manrope Bold, uppercase, ≤3 words, Linen with an Onyx
-  outline, the spoken word on a Sand pill). `"caption_mode": "phrase"` in `edit.json` switches to editorial phrase
+- captions come out automatically as bold word captions (Manila Sans Bold, uppercase, ≤3 words, Linen with an Onyx
+  outline, the spoken word on a Sand pill). Animated cards use Manila Sans Bold too. The font file is committed in
+  `branding/fonts/` with its OFL licence; rebuild it with `python3 branding/fetch_fonts.py --manila <ManilaSansBld.otf>`. `"caption_mode": "phrase"` in `edit.json` switches to editorial phrase
   captions (with optional `"emphasis"` and `"caption_scrim"`).
 - graphics are the **animated cards** from `scripts/cards/`, exactly as in `talking-head` edits, plus an optional
   `"theme": "light"` per card (default dark/Onyx):

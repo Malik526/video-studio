@@ -15,7 +15,8 @@ Before creating, modifying, or rendering any personal-brand video, thumbnail, ca
 6. Report any necessary deviations before treating them as permanent changes.
 
 The canonical branding system is Quiet Confidence, version 2.0 (palette Onyx / Graphite / Sand / Linen; animated
-narration-driven cards; bold word captions with a Sand highlight pill; no name badge at the open). Brand motto:
+narration-driven cards; bold word captions with a Sand highlight pill; Manila Sans Bold for captions and card text
+(v2.1); no name badge at the open). Brand motto:
 Find joy in the work.
 
 Maintain a clear separation between Malik Stewart's personal brand and PickleBatch's product branding: PickleBatch

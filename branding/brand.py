@@ -29,12 +29,14 @@ FONT_FILES = {
     ("functional", 700, False): "Manrope-Bold.ttf",
     ("technical", 400, False): "IBMPlexMono-Regular.ttf",
     ("technical", 500, False): "IBMPlexMono-Medium.ttf",
+    ("headline", 700, False): "ManilaSans-Bold.otf",  # Malik's font: captions and animated cards
 }
 # family names libass sees (fetch_fonts.py gives every weight its own family)
 ASS_FAMILY = {
     ("functional", 500): "Manrope Medium", ("functional", 600): "Manrope SemiBold", ("functional", 700): "Manrope Bold",
     ("display", 500): "Playfair Display Medium", ("display", 600): "Playfair Display SemiBold",
     ("technical", 400): "IBM Plex Mono", ("technical", 500): "IBM Plex Mono Medium",
+    ("headline", 700): "Manila Sans Bold",
 }
 
 

@@ -79,22 +79,24 @@ def test_unapproved_weight_is_rejected():
 
 
 def test_font_licences_are_kept():
-    for fam in ("PlayfairDisplay", "Manrope", "IBMPlexMono"):
+    for fam in ("PlayfairDisplay", "Manrope", "IBMPlexMono", "ManilaSans"):
         assert (ROOT / "fonts" / f"{fam}-OFL.txt").exists()
 
 
-def test_libass_selects_the_brand_font_without_fallback(tmp_path):
-    """Burn a one-line ASS with ffmpeg and read libass's font selection log: it must resolve to branding/fonts."""
+@pytest.mark.parametrize("family,ps", [("Manrope SemiBold", "ManropeSemiBold"), ("Manila Sans Bold", "ManilaSansBold")])
+def test_libass_selects_the_brand_font_without_fallback(tmp_path, family, ps):
+    """Burn a one-line ASS with ffmpeg and read libass's font selection log: it must resolve to our font file
+    (an unrenamed Manila Sans fell back to DejaVu Sans silently)."""
     ass = tmp_path / "t.ass"
     ass.write_text("[Script Info]\nPlayResX: 640\nPlayResY: 360\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, "
-                   "PrimaryColour, Bold, Italic, Alignment\nStyle: B,Manrope SemiBold,40,&H00FFFFFF,0,0,2\n\n"
+                   f"PrimaryColour, Bold, Italic, Alignment\nStyle: B,{family},40,&H00FFFFFF,0,0,2\n\n"
                    "[Events]\nFormat: Layer, Start, End, Style, Text\nDialogue: 0,0:00:00.00,0:00:01.00,B,Hello\n")
     res = subprocess.run(["ffmpeg", "-v", "verbose", "-f", "lavfi", "-i", "color=c=black:s=640x360:d=0.2",
                           "-vf", f"subtitles={ass}:fontsdir={ROOT / 'fonts'}", "-f", "null", "-"],
                          capture_output=True, text=True)
-    # libass reports the PostScript name of the face it picked; fetch_fonts.py gives ours a unique one
-    picks = re.findall(r"fontselect: \(Manrope SemiBold[^)]*\) -> ([^,\s]+)", res.stderr)
-    assert picks and set(picks) == {"ManropeSemiBold"}, res.stderr[-1500:]
+    # libass reports the PostScript name of the face it picked; our fonts each have a unique one
+    picks = re.findall(rf"fontselect: \({re.escape(family)}[^)]*\) -> ([^,\s]+)", res.stderr)
+    assert picks and set(picks) == {ps}, res.stderr[-1500:]
 
 
 # components: layout, overflow, safe zones, colors -----------------------------------------------------------------
@@ -246,7 +248,7 @@ def test_word_captions_highlight_the_spoken_word_on_a_sand_pill(tmp_path):
     out = tmp_path / "w.ass"
     bc.write({}, preset, words, out)
     text = out.read_text()
-    assert "Style: Word,Manrope Bold," in text
+    assert "Style: Word,Manila Sans Bold," in text  # Malik's font for captions (v2.1)
     assert not any(ch in text for ch in "\x07\x08\x0c"), "an ASS tag lost its backslash (\\a, \\b, \\f escapes)"
     assert "{\\an7\\pos(0,0)\\p1" in text
     lines = [ln for ln in text.splitlines() if ln.startswith("Dialogue")]

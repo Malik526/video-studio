@@ -5,6 +5,9 @@ Downloads the variable/static sources and OFL licences into branding/fonts/sourc
 approved weight into branding/fonts/, each with its own family name (e.g. "Manrope SemiBold") so libass, PIL and
 any other renderer select exactly that weight instead of silently falling back.
 Needs fontTools (pip install --user fonttools).
+
+Manila Sans Bold (Malik's caption/card font) isn't on Google Fonts; it is committed in branding/fonts/ with its OFL
+licence. To rebuild it from the original file: python3 branding/fetch_fonts.py --manila <path>/ManilaSansBld.otf
 """
 import urllib.request
 from pathlib import Path
@@ -54,7 +57,24 @@ def rename(font: TTFont, family: str, style: str) -> None:
     font["head"].macStyle = 0b10 if style == "Italic" else 0
 
 
+def build_manila(src: Path) -> None:
+    """Malik's own font (not on Google Fonts): Manila Sans Bold, OFL. Give it its own family name like the others,
+    so libass can't fall back to another face, and keep its licence next to it."""
+    font = TTFont(src)
+    rename(font, "Manila Sans Bold", "Regular")
+    font["OS/2"].usWeightClass = 700
+    font.save(FONTS / "ManilaSans-Bold.otf")
+    lic = src.parent / "license.txt"
+    if lic.exists():
+        (FONTS / "ManilaSans-OFL.txt").write_bytes(lic.read_bytes())
+    print("built ManilaSans-Bold from", src)
+
+
 def main() -> None:
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--manila":  # python3 branding/fetch_fonts.py --manila <ManilaSansBld.otf>
+        build_manila(Path(sys.argv[2]))
+        return
     SRC.mkdir(parents=True, exist_ok=True)
     for name, path in DOWNLOADS.items():
         dst = SRC / name

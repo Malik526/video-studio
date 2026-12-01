@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "identity": {
     "name": "Malik Stewart",
     "direction": "Quiet Confidence",
@@ -91,6 +91,13 @@
       "lowerThirdName": 44,
       "lowerThirdDescription": 32,
       "metadata": 28
+    },
+    "headline": {
+      "family": "Manila Sans",
+      "weights": [
+        700
+      ],
+      "use": "captions and animated cards (Malik's font, OFL)"
     }
   },
   "canvas": {
@@ -132,7 +139,7 @@
   },
   "captions": {
     "mode": "word",
-    "font": "Manrope",
+    "font": "Manila Sans",
     "weight": 700,
     "assSize": 96,
     "maxWords": 3,
@@ -167,7 +174,8 @@
         "blurPx": 10,
         "offsetYPx": 2
       }
-    }
+    },
+    "role": "headline"
   },
   "motion": {
     "fadeMs": 220,
@@ -210,15 +218,15 @@
   "cards": {
     "fonts": {
       "heavy": [
-        "functional",
+        "headline",
         700
       ],
       "bold": [
-        "functional",
-        600
+        "headline",
+        700
       ],
       "head": [
-        "functional",
+        "headline",
         700
       ]
     },

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — Brand font: Manila Sans Bold (v2.1)
+
+- Added Manila Sans Bold (Malik's font, OFL) as role `headline`, renamed to its own family so libass can't fall back
+  (the unrenamed file silently rendered captions in DejaVu Sans); `fetch_fonts.py --manila <file>` rebuilds it.
+- Word captions and all animated-card text now use Manila Sans Bold (tokens `captions.role`, `cards.fonts`).
+- Fixed the highlight-pill position for fonts whose OS/2 and hhea metrics differ (`libass_em_ratio`).
+- Tests: libass selects Manila with no fallback; captions name Manila; licence present.
+
 ## 2026-12-01 — Split-screen comparison and caption fixes
 
 - `scripts/split_compare.py`: `split_compare` card (speaker shrinks to a top strip, two videos rise side by side and

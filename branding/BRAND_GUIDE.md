@@ -11,6 +11,9 @@ Status: Approved creative direction
   editorial text cards, which felt boring. The editorial components remain available but are not the default.
 - Captions are **bold word-by-word** (the original talking-head style he liked) with the spoken word on a Sand pill.
 - No name badge / lower third at the open.
+- **v2.1 (2026-12-01): Manila Sans Bold** (Malik's font, SIL OFL 1.1, © 2013 Rocketpayz) is the font for the word
+  captions and all animated-card text (role `headline` in the tokens). Manrope, Playfair Display and IBM Plex Mono
+  remain for the optional editorial components and phrase captions.
 - **A/B palettes:** A (Onyx / Graphite / Sand / Linen) is the default; B (Espresso #392F28 / Honey #B68A45 /
   Oat #E8D7B8 / Cream #FAF5EB) is kept as a switchable alternative for testing (`"palette": "warm"` per video). In B,
   Honey is the accent (caption pill with Espresso text, 4.2:1, used only for bold large type); on light cards the
@@ -75,6 +78,7 @@ Approved text/background combinations (WCAG contrast ≥ 4.5): Linen on Onyx (15
 
 | Typeface | Responsibility | Weights |
 |---|---|---|
+| Manila Sans (v2.1) | Spoken word captions and all animated-card text | Bold (700) |
 | Playfair Display | Editorial headlines, opening titles, reflections, closing statements | 500, 600, Italic (selective emotional emphasis) |
 | Manrope | Spoken captions, product explanations, labels, supporting text, functional graphics | 500, 600, 700 |
 | IBM Plex Mono | Statistics, dates, technical details, chapter labels, documentary metadata | 400, 500 |
@@ -101,7 +105,7 @@ in a controlled way to prevent clipping.
 
 ## 9. Caption template
 
-Default (v2.0, word mode): Manrope Bold, uppercase, up to 3 words at a time (size 96 in the libass sense, as in the
+Default (word mode): Manila Sans Bold (Manrope Bold before v2.1), uppercase, up to 3 words at a time (size 96 in the libass sense, as in the
 original talking-head captions), Linen with a 7 px Onyx outline, the word being spoken on a rounded Sand pill in Onyx
 that switches instantly with each word (a fade showed a ghosted double word). Vertical: centred at y 1435.
 

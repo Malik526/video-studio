@@ -192,6 +192,18 @@ def rounded_rect(x0: float, y0: float, x1: float, y1: float, r: float) -> str:
             f"l {x0:.0f} {y0 + r:.0f} b {x0:.0f} {y0:.0f} {x0:.0f} {y0:.0f} {x0 + r:.0f} {y0:.0f}")
 
 
+def libass_em_ratio(path: str) -> float:
+    """em size per unit of ASS Fontsize, the way libass computes it: with an OS/2 table it scales the request by
+    hhea height / (usWinAscent + usWinDescent) and then sizes by the hhea height, so em = size * UPM / win height.
+    (Fonts whose hhea and OS/2 win metrics differ — e.g. Manila Sans — would otherwise misplace the highlight pill.)"""
+    from fontTools.ttLib import TTFont
+    f = TTFont(path, lazy=True)
+    upm = f["head"].unitsPerEm
+    if "OS/2" in f and f["OS/2"].usWinAscent + f["OS/2"].usWinDescent:
+        return upm / (f["OS/2"].usWinAscent + f["OS/2"].usWinDescent)
+    return upm / (f["hhea"].ascent - f["hhea"].descent)
+
+
 def word_chunks(words: list[dict], max_words: int) -> list[list[dict]]:
     out, cur = [], []
     for w in words:
@@ -212,16 +224,14 @@ def write_words(edit: dict, preset: dict, words: list[dict], out: Path) -> str:
     f = format_for(canvas["width"], canvas["height"])
     s = f.scale
     ass_size = cap["assSize"] * s
-    path = str(font_path("functional", cap["weight"]))
-    probe = ImageFont.truetype(path, 1000)
-    asc1000, desc1000 = probe.getmetrics()
-    em = ass_size * 1000 / (asc1000 + desc1000)  # libass sizes by ascent+descent; PIL by em
+    path = str(font_path(cap.get("role", "functional"), cap["weight"]))
+    em = ass_size * libass_em_ratio(path)  # libass sizes by the font's height, PIL by em
     pil = ImageFont.truetype(path, round(em))
     asc, desc = pil.getmetrics()
     max_w = cap["maxWidth"] * s - 2 * cap["outline"] * s
     cx = canvas["width"] / 2
     cy = cap["y"] * s if f.portrait else f.safe[3] - ass_size * 0.8
-    family = ASS_FAMILY[("functional", cap["weight"])]
+    family = ASS_FAMILY[(cap.get("role", "functional"), cap["weight"])]
     # colors from the chosen palette (edit.json "palette"): text, outline, pill and the word on the pill
     pal = TOKENS["palettes"][preset.get("captions", {}).get("palette") or TOKENS["defaultPalette"]]
     pc = {name: hex_rgb(v) for name, v in pal["colors"].items()}
