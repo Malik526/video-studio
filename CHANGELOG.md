@@ -1,0 +1,45 @@
+# Changelog
+
+## 2026-12-01 — Split-screen comparison and caption fixes
+
+- `scripts/split_compare.py`: `split_compare` card (speaker shrinks to a top strip, two videos rise side by side and
+  play in sync, then the speaker grows back); hooked into `render_cards.py`.
+- Brand word captions: `caption_y` time windows; fixed ASS tags that had lost their backslash in the Python source
+  (`\an7`, `\fscx` became control characters); test added.
+- New animated cards `chat_prompt` and `colorway_editor` (built for the A vs B video, unused there because the real
+  screen footage was the better B-roll).
+- First video in the personal brand: `12-01-26-personal-brand-A-vs-B` v1.
+
+## 2026-12-01 — Switchable brand palettes (A/B)
+
+- `brand.tokens.json` → `palettes`: `neutral` (A, default) and `warm` (B: Espresso / Honey / Oat / Cream), each with
+  its colors, caption roles and card themes; `edit.json` `"palette"` picks one (`common.apply_brand`,
+  `brand_card_style`, `brand_captions.write_words`).
+- Tests run the animated cards in both palettes and themes and check caption/card contrast per palette.
+
+## 2026-12-01 — Personal brand v2.0 (after Malik's review of v1.0)
+
+- Palette changed to Onyx / Graphite / Sand / Linen (tokens, guide, components, tests).
+- Brand visuals are the animated cards (`scripts/cards/`) in the palette and Manrope (`tokens.cards`,
+  `common.brand_card_style`, per-card `"theme": "light"`); `palette_lock` swaps hard-coded decorative colors in
+  auto_timeline, tool_stack and app_schedule for palette ones in brand presets only (original presets unchanged).
+- Brand captions default to bold word-by-word captions with the spoken word on a Sand pill
+  (`brand_captions.write_words`); the v1 phrase captions remain as `"caption_mode": "phrase"`.
+- No name badge / lower third at the open. Editorial components kept as optional extras.
+- Validation: brand test suite (palette, contrast, fonts, captions, animated cards in both themes, original card
+  colors unchanged) and showcase renders pass.
+
+## 2026-11-30 — Personal brand system (Quiet Confidence v1.0)
+
+- Added `branding/`: canonical `BRAND_GUIDE.md`, `brand.tokens.json` (single source for palette, themes, type,
+  motion, safe zones, grading), `fetch_fonts.py` (official Playfair Display / Manrope / IBM Plex Mono builds with
+  OFL licences), `brand.py` (tokens, fonts, themes, formats, drawing with palette names only), nine components
+  (OpeningTitle, SpokenCaption, LowerThird, ProductCallout, ChapterCard, StatCard, TechnicalOverlay, EndCard,
+  Thumbnail) in light/dark and vertical/landscape/square, `render.py` (stills and clips), and brand compliance tests.
+- Added presets `brand-talking-head`, `brand-landscape`, `brand-square` (`"brand": true`); existing presets unchanged.
+- Pipeline: `common.apply_brand` fills brand presets from the tokens; `scripts/brand_captions.py` writes phrase-based
+  brand captions (switching to the card's approved text color over full-frame cards); `render_cards.py` and
+  `compose.py` accept `{"component": ...}` B-roll items.
+- Earlier the same week: segment `hold` (freeze last frame), muted segments get no captions, Whisper vocabulary hint
+  (`--vocab`, default PickleBatch).
+- Validation: brand test suite and stills render pass; showcase edits rendered on real footage.
