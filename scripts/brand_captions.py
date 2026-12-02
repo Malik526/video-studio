@@ -124,7 +124,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Brand,{family},{ass_size:.1f},{ivory},{ivory},{ass_color('onyx', 0.55)},{ass_color('onyx', 0)},0,0,0,0,100,100,{tracking:.2f},0,{3 if scrim else 1},{round(16 * f.scale) if scrim else 0},0,2,0,0,0,1
+Style: Brand,{family},{ass_size:.1f},{ivory},{ivory},{ass_color('onyx', 0.55 if scrim else 1)},{ass_color('onyx', 0)},0,0,0,0,100,100,{tracking:.2f},0,{3 if scrim else 1},{round(16 * f.scale) if scrim else cap_tok.get('outline', 0) * f.scale:.1f},0,2,0,0,0,1
 Style: BrandShadow,{family},{ass_size:.1f},{ass_color('onyx', sh['opacity'])},{ivory},{ass_color('onyx', 1)},{ass_color('onyx', 1)},0,0,0,0,100,100,{tracking:.2f},0,1,0,0,2,0,0,0,1
 Style: BrandOnLight,{family},{ass_size:.1f},{ass_color('onyx')},{ass_color('onyx')},{ass_color('onyx', 0)},{ass_color('onyx', 0)},0,0,0,0,100,100,{tracking:.2f},0,1,0,0,2,0,0,0,1
 Style: BrandOnDark,{family},{ass_size:.1f},{ivory},{ivory},{ass_color('onyx', 0)},{ass_color('onyx', 0)},0,0,0,0,100,100,{tracking:.2f},0,1,0,0,2,0,0,0,1

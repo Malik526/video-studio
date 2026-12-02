@@ -302,11 +302,13 @@ class Frame:
              weight: int = 600, italic: bool = False, align: str = "center", valign: str = "top",
              max_width: float | None = None, max_lines: int = 2, line_height: float = 1.15,
              tracking_em: float = 0.0, alpha: float = 1.0, dy: float = 0.0, essential: bool = True,
-             shadow: bool = False, upper: bool = False, min_scale: float = 0.7, on: str | None = None) -> TextBox:
+             shadow: bool = False, upper: bool = False, min_scale: float = 0.7, on: str | None = None,
+             outline: bool | None = None) -> TextBox:
         """Draw wrapped text. size is in reference px (scaled per format). x is the left edge, centre or right edge
         (per align); y is the top, middle or bottom of the block (per valign). Wraps to max_width, shrinks down to
         min_scale to fit max_lines, and records overflow if it still doesn't fit. `on` names the background the text
-        sits on, so the approved-pairs rule can be checked."""
+        sits on, so the approved-pairs rule can be checked. Text over footage (shadow=True) also gets the dark
+        caption outline from the tokens (captions.textOutline) unless outline=False."""
         if upper:
             s = s.upper()
         if on is not None and not text_pair_ok(self.color_name(color), self.color_name(on)):
@@ -334,24 +336,29 @@ class Frame:
         left = {"left": x, "center": x - bw / 2, "right": x - bw}[align]
         box = (left, top, left + bw, top + block_h)
         fill = self.rgb(color) + (255,)
+        ol = TOKENS["captions"]["textOutline"]
+        stroke = round(self.px(ol["px"]) * SS) if (shadow if outline is None else outline) else 0
+        stroke_fill = PALETTE[ol["color"]] + (255,)
+        draw_box = (box[0] - stroke / SS, box[1] - stroke / SS, box[2] + stroke / SS, box[3] + stroke / SS)
 
-        def draw(d: ImageDraw.ImageDraw, ox: int, oy: int, fill=fill) -> None:
+        def draw(d: ImageDraw.ImageDraw, ox: int, oy: int, fill=fill, sw=stroke) -> None:
+            kw = dict(stroke_width=sw, stroke_fill=stroke_fill) if sw else {}
             for i, (ln, w) in enumerate(zip(lines, widths)):
                 lx = {"left": x, "center": x - w / 2, "right": x - w}[align] * SS + ox
                 base_y = (top + i * lh) * SS + asc + oy
                 if spacing == 0:
-                    d.text((lx, base_y), ln, font=f, fill=fill, anchor="ls")
+                    d.text((lx, base_y), ln, font=f, fill=fill, anchor="ls", **kw)
                     continue
                 for j, ch in enumerate(ln):  # cumulative advance keeps kerning; spacing adds tracking
-                    d.text((lx + f.getlength(ln[:j]) + j * spacing, base_y), ch, font=f, fill=fill, anchor="ls")
+                    d.text((lx + f.getlength(ln[:j]) + j * spacing, base_y), ch, font=f, fill=fill, anchor="ls", **kw)
 
         if shadow:  # soft Onyx shadow from the caption token, for text over footage
             sh = TOKENS["captions"]["phrase"]["shadow"]
             ink = PALETTE["onyx"] + (255,)
             off = self.px(sh["offsetYPx"])
-            self._layer(lambda d, ox, oy: draw(d, ox, oy + int(off * SS), fill=ink), alpha * sh["opacity"], box,
+            self._layer(lambda d, ox, oy: draw(d, ox, oy + int(off * SS), fill=ink), alpha * sh["opacity"], draw_box,
                         blur=self.px(sh["blurPx"]) / 2)
-        self._layer(draw, alpha, box)
+        self._layer(draw, alpha, draw_box)
         tb = TextBox(s, box, essential, overflow, round(px))
         self.boxes.append(tb)
         return tb

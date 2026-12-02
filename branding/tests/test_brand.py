@@ -50,6 +50,27 @@ def test_forbidden_pairs_are_rejected():
         fr.text("x", 100, 100, 40, "sand", on="linen")
 
 
+def test_text_over_footage_gets_the_dark_outline():
+    """Malik (2026-12-01): every caption/title over footage or photos has a dark border for visibility."""
+    fr = Frame(fmt("vertical"), "dark", transparent=True)
+    fr.text("Burned out", 540, 900, 64, "linen", role="display", shadow=True)
+    a = np.asarray(fr.to_image())
+    onyx = np.all(np.abs(a[..., :3].astype(int) - PALETTE["onyx"]) < 12, axis=-1) & (a[..., 3] > 200)
+    assert onyx.sum() > 500  # opaque Onyx stroke pixels around the letters
+    assert TOKENS["captions"]["textOutline"]["color"] == "onyx"
+
+
+def test_phrase_captions_have_the_outline_too(tmp_path):
+    import brand_captions as bc
+    from common import apply_brand
+    preset = json.loads((STUDIO / "presets" / "brand-talking-head.json").read_text())
+    apply_brand(preset)
+    out = tmp_path / "p.ass"
+    bc.write_phrases({}, preset, _words("we gonna be okay"), out)
+    style = next(ln for ln in out.read_text().splitlines() if ln.startswith("Style: Brand,"))
+    assert float(style.split(",")[16]) >= 4 and style.split(",")[15] == "1"  # BorderStyle 1, Onyx outline
+
+
 def test_unknown_colors_are_rejected():
     fr = Frame(fmt("vertical"), "dark")
     with pytest.raises(BrandError):
@@ -302,6 +323,8 @@ def test_stretched_first_word_and_fix_punctuation():
     assert words[0]["w"] == "Hey," and words[0]["s"] == 0.0  # Whisper stretched it to 0:00; still captioned
     apply_fixes(words, {"5 9": "5-to-9"})
     assert [w["w"] for w in words] == ["Hey,", "my", "5-to-9."]
+    transcript["c"]["words"].append({"w": "-", "s": 2.6, "e": 2.7})  # Whisper's dash at a cut-off word
+    assert all(w["w"] != "-" for w in placed_words(edit, transcript))
 
 
 def test_old_styles_keep_their_original_card_colors():

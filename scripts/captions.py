@@ -26,6 +26,8 @@ def placed_words(edit: dict, transcript: dict) -> list[dict]:
         if seg.get("volume", 1) == 0:
             continue
         for w in transcript[seg["clip"]]["words"]:
+            if not re.search(r"\w", w["w"]):  # punctuation-only "words" (e.g. a lone "-" at a cut-off) aren't spoken
+                continue
             mid = (w["s"] + w["e"]) / 2
             # Whisper often stretches a clip's first word back to 0:00, so its midpoint can fall before a tight
             # cut although it is spoken inside it: also keep a word that starts before the cut but ends well inside

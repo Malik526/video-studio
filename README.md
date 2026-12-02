@@ -60,6 +60,17 @@ Per-card options in `edit.json`: `params` (wording, read by the card as `c.param
 | `brand-landscape` | 1920x1080 | personal brand, 16:9: slow push 1.00 → 1.04, neutral grade, word captions (animated cards are vertical-only for now) |
 | `brand-square` | 1080x1080 | personal brand, 1:1 |
 
+## Montages (`scripts/montage.py`)
+
+Music-driven photo/video montages timed on the song's own clock: `work/<montage>/montage.json` lists the song, the
+song section (`start`/`end`), and items that tile it exactly (`photo` or `video`, `from`/`to` in song seconds,
+optional `crop`, `anchor`, `push`, `title {text, y, at}`; video items take `src_in`, `speed`, `hdr`). Photos are
+cover-cropped to 9:16 with a subtle push; titles are brand editorial titles (Playfair Display in Linen on a soft Onyx
+scrim); audio is the song section at -14 LUFS. Find cut points from the audio itself (vocal-band rises for phrases,
+low-band rises for beats, Whisper word times to name the phrases) and record them in `timing_notes`.
+`python3 scripts/montage.py work/<montage>/ --stills` renders one frame per item for framing checks.
+HEIC photos need `pillow-heif` (`pip install --user pillow-heif`).
+
 ## Personal brand (Quiet Confidence)
 
 The personal brand lives in `branding/`: `BRAND_GUIDE.md` (source of truth), `brand.tokens.json` (every color, font,

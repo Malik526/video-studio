@@ -105,6 +105,10 @@ in a controlled way to prevent clipping.
 
 ## 9. Caption template
 
+**Rule (Malik, 2026-12-01, v2.2): every caption and title over footage or photographs has a dark border** — an Onyx
+outline around the letters (word captions 7 px, phrase captions and editorial/montage titles 5 px; tokens
+`captions.textOutline`, `captions.phrase.outline`). It applies on top of any shadow or scrim.
+
 Default (word mode): Manila Sans Bold (Manrope Bold before v2.1), uppercase, up to 3 words at a time (size 96 in the libass sense, as in the
 original talking-head captions), Linen with a 7 px Onyx outline, the word being spoken on a rounded Sand pill in Onyx
 that switches instantly with each word (a fade showed a ghosted double word). Vertical: centred at y 1435.

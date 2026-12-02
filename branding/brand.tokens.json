@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "identity": {
     "name": "Malik Stewart",
     "direction": "Quiet Confidence",
@@ -173,9 +173,15 @@
         "opacity": 0.7,
         "blurPx": 10,
         "offsetYPx": 2
-      }
+      },
+      "outline": 5
     },
-    "role": "headline"
+    "role": "headline",
+    "textOutline": {
+      "color": "onyx",
+      "px": 5,
+      "use": "dark border around all caption/title text over footage or photos (Malik, 2026-12-01)"
+    }
   },
   "motion": {
     "fadeMs": 220,

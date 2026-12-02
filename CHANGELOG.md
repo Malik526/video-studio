@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-02 — Captions skip punctuation-only words
+
+- `captions.placed_words` skips Whisper "words" with no letters or digits (a lone "-" at a cut-off word showed as
+  "DAYS STRAIGHT -"). Test added. Edited `12-2-26-post-30days` v1.
+
+## 2026-12-01 — Dark caption outline everywhere; montage preview 2
+
+- Brand v2.2: all caption/title text over footage or photos gets an Onyx outline (`brand.Frame.text` draws the
+  stroke for text over footage; phrase captions get a 5 px ASS outline). Tests added.
+- `montage.py`: several titles per photo (`titles` with `at`/`until`), `still_at` for checks.
+- Origin to Graduation preview 2: grad video removed, "But then God said…" build-up on Rock Bottom from the bass
+  swell (148.02), cut into the graduation photos on the bass drop (149.99), grad photos on the bass hits.
+
+## 2026-12-01 — Music-driven montages
+
+- `scripts/montage.py`: photo/video montage on the song clock (frame-exact cuts, 9:16 cover crop with subtle push,
+  brand editorial titles with an Onyx scrim, HDR tone-mapping for clips, two-pass -14 LUFS song audio, `--stills`).
+- First montage: Origin to Graduation preview 1 (Kanye West "24", cuts on measured phrases and bass hits).
+
 ## 2026-12-01 — Caption font switch and caption fixes
 
 - Brand word captions: `caption_fonts` changes the caption font at a set time (per-font measuring, styles and pill
