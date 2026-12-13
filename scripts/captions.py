@@ -31,7 +31,8 @@ def placed_words(edit: dict, transcript: dict) -> list[dict]:
             mid = (w["s"] + w["e"]) / 2
             # Whisper often stretches a clip's first word back to 0:00, so its midpoint can fall before a tight
             # cut although it is spoken inside it: also keep a word that starts before the cut but ends well inside
-            stretched_in = w["s"] < seg["in"] and w["e"] - seg["in"] >= 0.15 and w["e"] <= seg["out"]
+            # (tight cuts can leave only ~0.15 s of such a word after the cut, so the bar is 0.1 s)
+            stretched_in = w["s"] < seg["in"] and w["e"] - seg["in"] >= 0.1 and w["e"] <= seg["out"]
             if seg["in"] <= mid <= seg["out"] or stretched_in:
                 words.append({"w": w["w"], "s": seg["t0"] + max(0.0, w["s"] - seg["in"]),
                               "e": seg["t0"] + min(seg["out"], w["e"]) - seg["in"]})

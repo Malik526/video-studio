@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-12 — Hook variants; auto-cut and caption edge fixes
+
+- `scripts/hook_variant.py`: builds a variant with a new hook (pulled from a Drive subfolder, transcribed and
+  auto-cut) in front of an existing video's body, reusing the base cuts, hand fixes and caption fixes. Verified by
+  rebuilding the Claude video editor V2 plan identically.
+- `auto_cut.py`: a span counts as speech only if a word mostly falls inside it (a click under Whisper's stretched
+  first word was kept as a 0.2 s cut).
+- `captions.placed_words`: a stretched first word is kept when at least 0.1 s of it is after the cut (was 0.15 s,
+  which dropped "You" after a tight cut).
+- Edited `12-12-26-calude-video-editor` v1 (two stumbles cut by hand) and V2 (money-on-social-media hook).
+
 ## 2026-12-12 — Simple talking-head style
 
 - `presets/talking-head-simple.json`: the new default for talking heads, by Malik's request: tight clean cuts and

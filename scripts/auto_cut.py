@@ -53,7 +53,15 @@ def plan_clip(spans: list[tuple[float, float]], words: list[dict], dur: float, p
               max_gap: float) -> list[tuple[float, float]]:
     """Keep spans that hold transcribed words, merge across short pauses, pad, clamp and de-overlap."""
     def has_words(a: float, b: float) -> bool:
-        return any(re.search(r"\w", w["w"]) and w["e"] > a and w["s"] < b for w in words)
+        """A real word mostly inside the span (Whisper often stretches a clip's first word back over a click at
+        0:00, so a bare overlap would keep that click as a cut)."""
+        for w in words:
+            if not re.search(r"\w", w["w"]):
+                continue
+            overlap = min(b, w["e"]) - max(a, w["s"])
+            if overlap > 0 and (overlap >= 0.15 or overlap >= 0.5 * (w["e"] - w["s"])):
+                return True
+        return False
 
     kept = [(a, b) for a, b in spans if b - a >= 0.05 and has_words(a, b)]
     merged: list[list[float]] = []

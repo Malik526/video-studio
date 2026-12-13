@@ -29,6 +29,14 @@ def test_spans_without_words_are_dropped():
     assert plan == [(0.42, 1.62), (3.92, 5.12)]
 
 
+def test_a_click_under_a_stretched_first_word_is_not_a_cut():
+    """Whisper stretched "If" back to 0:00 over a 0.1 s click before the real speech (seen on IMG_3307)."""
+    spans = [(0.0, 0.10), (0.52, 3.50)]
+    words = [w("If", 0.0, 0.64), w("you", 0.64, 0.72), w("line,", 2.94, 3.34)]
+    plan = plan_clip(spans, words, dur=3.93, pad_in=0.08, pad_out=0.12, max_gap=0.35)
+    assert plan == [(0.44, 3.62)]
+
+
 def test_padding_clamps_to_the_clip_and_merges_touching_cuts():
     spans = [(0.02, 1.0), (1.4, 2.98)]  # 0.4 s pause: separate, but the pads make them touch
     words = [w("a", 0.1, 0.9), w("b", 1.5, 2.9)]

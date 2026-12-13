@@ -321,6 +321,8 @@ def test_stretched_first_word_and_fix_punctuation():
                                   {"w": "5", "s": 1.0, "e": 1.2}, {"w": "-9.", "s": 1.2, "e": 1.5}]}}
     words = placed_words(edit, transcript)
     assert words[0]["w"] == "Hey," and words[0]["s"] == 0.0  # Whisper stretched it to 0:00; still captioned
+    tight = {"segments": [{"clip": "c", "in": 0.55, "out": 3.0}]}  # IMG_3328: "You" 0.00-0.70, cut at 0.55
+    assert placed_words(tight, {"c": {"words": [{"w": "You", "s": 0.0, "e": 0.70}]}})[0]["w"] == "You"
     apply_fixes(words, {"5 9": "5-to-9"})
     assert [w["w"] for w in words] == ["Hey,", "my", "5-to-9."]
     transcript["c"]["words"].append({"w": "-", "s": 2.6, "e": 2.7})  # Whisper's dash at a cut-off word

@@ -78,6 +78,15 @@ python3 render_segments.py ../$V && python3 captions.py ../$V && python3 compose
 ```
 Cut settings live in the preset (`cuts.auto`: `pad_in`, `pad_out`, `max_gap`, `silence_db`, `min_silence`).
 
+**Hook variants** (same body, new hook): put the new hook clips in a subfolder on Drive (e.g. `V3/` inside the
+video's folder), then
+```sh
+python3 hook_variant.py ../work/<base> "Talking Head/<base folder>/V3" ../work/<base>-v3 --body-from IMG_3326
+python3 render_segments.py ../work/<base>-v3 && python3 captions.py ../work/<base>-v3 && python3 compose.py ../work/<base>-v3
+```
+The body keeps the base video's cuts and hand fixes exactly; only the hook is transcribed and auto-cut. Check the
+hook's words (`show_timings.py ../work/<base>-v3/hook-only`) for retakes and misheard words before rendering.
+
 ## Montages (`scripts/montage.py`)
 
 Music-driven photo/video montages timed on the song's own clock: `work/<montage>/montage.json` lists the song, the
