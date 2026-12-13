@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-12 — Simple talking-head style
+
+- `presets/talking-head-simple.json`: the new default for talking heads, by Malik's request: tight clean cuts and
+  bold flat sans-serif word captions (Arial Black 96, black outline, yellow active word, bottom of frame), no B-roll,
+  cards, music or sound effects. Existing presets are unchanged.
+- `scripts/auto_cut.py`: writes edit.json from the audio: speech spans (silencedetect) that hold transcribed words,
+  short pauses merged, longer ones cut, padded 0.08 s / 0.12 s, alternating punch-in on in-clip jump cuts.
+  Tests in `tests/test_auto_cut.py`.
+- First edit: `12-2-26-post-30days` v2-simple.
+
 ## 2026-12-02 — Captions skip punctuation-only words
 
 - `captions.placed_words` skips Whisper "words" with no letters or digits (a lone "-" at a cut-off word showed as

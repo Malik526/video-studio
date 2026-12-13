@@ -54,11 +54,29 @@ Per-card options in `edit.json`: `params` (wording, read by the card as `c.param
 | Preset | Canvas | Look |
 |---|---|---|
 | `talking-head` | 1080x1920 | jump cuts with punch-ins, animated B-roll cards with a whoosh, word captions |
+| `talking-head-simple` | 1080x1920 | **default from 2026-12-12**: tight clean cuts (`auto_cut.py`), Arial Black word captions with a black outline and yellow active word; no B-roll, cards, music or sound effects |
 | `talking-head-pip` | 1080x1920 | same cuts/captions as `talking-head`, but on each card the speaker shrinks into a rounded top-left tile (and grows back) over a light dot-grid card; boxed white captions while a card is up (`pip_layout.py`, preset `broll.pip`) |
 | `cinematic-landscape` | 1920x1080 | locked-off shots with a slow push (1.00 → 1.08 across each shot), hard cuts, film grade + vignette + light grain, smaller 5-word captions, fade from/to black, optional title cards, music-led |
 | `brand-talking-head` | 1080x1920 | personal brand (Quiet Confidence v2): neutral grade, animated cards in Onyx/Graphite/Sand/Linen, bold word captions with a Sand highlight pill, no sound effects |
 | `brand-landscape` | 1920x1080 | personal brand, 16:9: slow push 1.00 → 1.04, neutral grade, word captions (animated cards are vertical-only for now) |
 | `brand-square` | 1080x1080 | personal brand, 1:1 |
+
+## Simple style (`talking-head-simple`) — the current default for talking heads
+
+Plain and fast: tight clean cuts, bold flat sans-serif word captions (Arial Black, size 96, 3 words, black 7 px
+outline, spoken word in yellow, centred at y 1435), and nothing else: no B-roll, cards, music or sound effects.
+
+```sh
+V=work/<video>
+rclone copy "gdrive:video-studio-clips/Talking Head/<folder>" $V/raw --exclude "_exports/**"
+cd scripts
+python3 transcribe.py ../$V            # then: python3 show_timings.py ../$V
+python3 auto_cut.py ../$V              # edit.json: speech only, ~0.08 s before / ~0.12 s after the words,
+                                       # pauses > 0.35 s cut out, alternating punch-in on in-clip jump cuts
+# review show_timings.py: delete retakes / false starts from edit.json, add caption_fixes for misheard words
+python3 render_segments.py ../$V && python3 captions.py ../$V && python3 compose.py ../$V
+```
+Cut settings live in the preset (`cuts.auto`: `pad_in`, `pad_out`, `max_gap`, `silence_db`, `min_silence`).
 
 ## Montages (`scripts/montage.py`)
 
